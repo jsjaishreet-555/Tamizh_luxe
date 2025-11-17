@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Design Services</title>
+    <!-- Google Fonts for Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Basic styles for the entire page */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Container for content, centered on the page */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Header styling */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-image {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin-left: 8px;
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .logo-text {
+                display: inline;
+            }
+        }
+
+        .nav-menu {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .nav-menu {
+                display: block;
+            }
+            .nav-list {
+                display: flex;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                align-items: center;
+            }
+            .nav-item {
+                margin-left: 24px;
+            }
+            .nav-link {
+                text-decoration: none;
+                color: #4b5563;
+                transition: color 0.3s;
+            }
+            .nav-link:hover {
+                color: #1f2937;
+            }
+        }
+        
+        .get-started-button {
+            border: 2px solid #9ca3af;
+            color: #4b5563;
+            padding: 8px 20px;
+            border-radius: 9999px; /* This is a common beginner way to get a pill shape */
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .get-started-button:hover {
+            background-color: #f3f4f6;
+        }
+
+        .mobile-menu-button {
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-button {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background-image: url('https://placehold.co/1920x1080/000000/ffffff?text=Interior+Design+Background');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            padding: 32px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: bold;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+                gap: 16px;
+            }
+        }
+        
+        .hero-button {
+            font-weight: bold;
+            padding: 12px 32px;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .button-primary {
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .button-primary:hover {
+            background-color: #e5e7eb;
+        }
+        
+        .button-secondary {
+            background-color: #ffffff;
+            color: #1f2937;
+        }
+        .button-secondary:hover {
+            background-color: #f9fafb;
+        }
+
+        /* Services section */
+        .services-section {
+            padding: 64px 0;
+        }
+
+        .services-title {
+            font-size: 30px;
+            text-align: center;
+            font-weight: 300;
+            margin-bottom: 48px;
+        }
+
+        .step-item {
+            max-width: 1000px;
+            margin: 0 auto 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .step-item-reverse {
+            flex-direction: column-reverse; /* Reverses the order for mobile */
+        }
+        
+        @media (min-width: 768px) {
+            .step-item {
+                flex-direction: row;
+                align-items: center;
+                gap: 48px;
+            }
+            .step-item-reverse {
+                flex-direction: row-reverse;
+            }
+        }
+
+        .step-image-container {
+            width: 100%;
+            margin-bottom: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .step-image-container {
+                width: 50%;
+                margin-bottom: 0;
+            }
+        }
+        
+        .step-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-text-container {
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .step-text-container {
+                width: 50%;
+            }
+        }
+
+        .step-number-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .step-number {
+            background-color: rgba(180, 150, 60, 0.1);
+            color: #b4963c;
+            font-weight: bold;
+            padding: 8px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            font-size: 18px;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .step-description {
+            color: #4b5563;
+            font-weight: 300;
+            font-size: 16px;
+        }
+
+        /* You'll Receive Section */
+        .receive-section {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .receive-title {
+            font-size: 30px;
+            font-weight: 300;
+            margin-bottom: 48px;
+        }
+
+        .received-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        @media (min-width: 768px) {
+            .received-items {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .received-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .item-image {
+            width: 96px;
+            height: 96px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (min-width: 768px) {
+            .item-image {
+                width: 128px;
+                height: 128px;
+            }
+        }
+
+        .item-text {
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            width: 100%;
+            max-width: 800px;
+            margin: 32px auto 64px;
+            padding: 32px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        
+        .faq-title {
+            font-size: 30px;
+            font-weight: 300;
+            margin-bottom: 8px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .faq-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .faq-question {
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .faq-answer {
+            color: #4b5563;
+            padding-left: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container logo-container">
+            <a href="./index.html">
+                <img class="logo-image" src="image_a5484c.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/eee/333?text=Logo';" alt="Tamizh Luxe Logo">
+            </a>
+            <span class="logo-text">Tamizh Luxe</span>
+        </div>
+        <nav class="nav-menu">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link">HOW IT WORKS</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">PORTFOLIO</a>
+                    <!-- A simple dropdown is not included here for simplicity -->
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">LOG IN</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="get-started-button">GET STARTED</a>
+                </li>
+            </ul>
+        </nav>
+        <div class="mobile-menu-button">
+            <button>
+                <!-- A basic SVG menu icon -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Design, Collaborate, Transform: Our Easy Online Process
+            </h1>
+            <p class="hero-subtitle">
+                Work with our award-winning interior designers to make your dream space come true! Interior design has never been so convenient, simple and fun!
+            </p>
+            <div class="hero-buttons">
+                <a href="#" class="hero-button button-primary">
+                    GET STARTED NOW
+                </a>
+                <a href="#" class="hero-button button-secondary">
+                    HOW IT WORKS
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="services-section container">
+        <h2 class="services-title">
+            Online Interior Design Services For Any Space
+        </h2>
+
+        <!-- Step 1 -->
+        <div class="step-item">
+            <div class="step-image-container">
+                <img src="https://placehold.co/800x600/eee/333?text=Design+Process+1" alt="Woman working on design process" class="step-image">
+            </div>
+            <div class="step-text-container">
+                <div class="step-number-wrapper">
+                    <span class="step-number">1</span>
+                    <div>
+                        <h3 class="step-title">
+                            Tell Us Your Needs
+                        </h3>
+                        <p class="step-description">
+                            To start your design project you'll complete a quick and easy questionnaire, let us know your preferences, attach photos of your room, and choose the inspiration you love.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-item step-item-reverse">
+            <div class="step-image-container">
+                <img src="https://placehold.co/800x600/eee/333?text=Design+Process+2" alt="Multiple design proposals" class="step-image">
+            </div>
+            <div class="step-text-container">
+                <div class="step-number-wrapper">
+                    <span class="step-number">2</span>
+                    <div>
+                        <h3 class="step-title">
+                            Receive Custom Proposals From Multiple Designers
+                        </h3>
+                        <p class="step-description">
+                            Get multiple design concepts based on your assessment and budget. Choose your favorite professional designer to help translate your vision.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-item">
+            <div class="step-image-container">
+                <img src="https://placehold.co/800x600/eee/333?text=Design+Process+3" alt="Living room with stone fireplace" class="step-image">
+            </div>
+            <div class="step-text-container">
+                <div class="step-number-wrapper">
+                    <span class="step-number">3</span>
+                    <div>
+                        <h3 class="step-title">
+                            Work Closely With Your Chosen Designer
+                        </h3>
+                        <p class="step-description">
+                            Your designer will work with you to bring your design to life, using the perfect combination of new and existing pieces. With the help of AI interior design tools, they'll review and refine your custom made 3D model, floor plan, color palette, and shopping list with you every step of the way.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Step 4 -->
+        <div class="step-item step-item-reverse">
+            <div class="step-image-container">
+                <img src="https://placehold.co/800x600/eee/333?text=Design+Process+4" alt="Laptop showing shopping list" class="step-image">
+            </div>
+            <div class="step-text-container">
+                <div class="step-number-wrapper">
+                    <span class="step-number">4</span>
+                    <div>
+                        <h3 class="step-title">
+                            Order And Track Your Items
+                        </h3>
+                        <p class="step-description">
+                            You'll have the flexibility to buy the items on your own timeline as needed. Our white-glove shopping concierge service never expires and ensures that you'll get the best price possible with our exclusive discounts saving you $1000s.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- You'll Receive Section -->
+        <div class="receive-section">
+            <h2 class="receive-title">
+                You'll Receive
+            </h2>
+            <div class="received-items">
+                <div class="received-item">
+                    <img src="https://placehold.co/200x200/eee/333?text=Concepts" alt="Concepts from multiple designers" class="item-image">
+                    <p class="item-text">Concepts From Multiple Designers</p>
+                </div>
+                <div class="received-item">
+                    <img src="https://placehold.co/200x200/eee/333?text=Communication" alt="Constant communication" class="item-image">
+                    <p class="item-text">Constant Communication With Your Chosen Designer</p>
+                </div>
+                <div class="received-item">
+                    <img src="https://placehold.co/200x200/eee/333?text=3D+Design" alt="Final photorealistic 3D designs" class="item-image">
+                    <p class="item-text">Final Photorealistic 3D Designs</p>
+                </div>
+                <div class="received-item">
+                    <img src="https://placehold.co/200x200/eee/333?text=Floor+Plan" alt="Floor plan and color palette" class="item-image">
+                    <p class="item-text">Floor Plan And Color Palette</p>
+                </div>
+                <div class="received-item">
+                    <img src="https://placehold.co/200x200/eee/333?text=Shopping+List" alt="Shopping list and white glove concierge service" class="item-image">
+                    <p class="item-text">Shopping List And White Glove Concierge Service</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <div class="faq-header">
+                <h2 class="faq-title">Frequently Asked Questions</h2>
+            </div>
+            
+            <div class="faq-list">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">How long does it take?</div>
+                    <div class="faq-answer">
+                        <p>The timeline for a project can vary depending on its complexity and the specific design package you choose. However, on average, a design project is completed within 2-4 weeks.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">Do you offer in-home services?</div>
+                    <div class="faq-answer">
+                        <p>Yes, we have a network of local designers in many major cities who can provide in-home consultations and services. You can inquire about availability in your area.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">Do I have to buy the items right away?</div>
+                    <div class="faq-answer">
+                        <p>No, you have the flexibility to buy items on your own timeline. Our shopping concierge service never expires, so you can make purchases whenever you're ready.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">What happens once I select the winning design?</div>
+                    <div class="faq-answer">
+                        <p>Once you select your favorite design, you'll work directly with that designer to refine the concept, receive a final 3D model, floor plan, and shopping list.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 5 -->
+                <div class="faq-item">
+                    <div class="faq-question">How do I receive your exclusive furniture discounts?</div>
+                    <div class="faq-answer">
+                        <p>Our shopping concierge team applies exclusive designer discounts on your behalf, ensuring you get the best possible price on your purchases.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 6 -->
+                <div class="faq-item">
+                    <div class="faq-question">How much does it cost to run a project?</div>
+                    <div class="faq-answer">
+                        <p>Project costs vary based on the package and designer you choose. We offer a range of packages to fit different budgets and needs. You can view our pricing on the main services page.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 7 -->
+                <div class="faq-item">
+                    <div class="faq-question">Are top interior designers available on Tamizh Luxe?</div>
+                    <div class="faq-answer">
+                        <p>Yes, we pride ourselves on having a curated selection of top-tier, professional interior designers from around the world. Our designers are experienced in a wide range of styles and projects.</p>
+                    </div>
+                </div>
+                <!-- FAQ Item 8 -->
+                <div class="faq-item">
+                    <div class="faq-question">What is your 100% satisfaction guarantee?</div>
+                    <div class="faq-answer">
+                        <p>We are confident you'll love your new space. If for any reason you are not completely satisfied, we'll work with you until you are.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
